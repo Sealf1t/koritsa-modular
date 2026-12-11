@@ -1,0 +1,1 @@
+<%- include('../partials/header', {title:'Статус заказа'}) %><section class="auth-card"><h2>Заказ принят</h2><div class="ok">Статус заказа: <b><%= order.status %></b></div><p>Заказ <%= order.id %></p><p>Сумма: <b><%= formatRubles(order.total_kopecks) %></b></p><a class="btn block" href="/dashboard">В личный кабинет</a></section><%- include('../partials/footer') %>
