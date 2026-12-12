@@ -1,10 +1,10 @@
 <%- include('../partials/header', {title:'Админка'}) %><section class="container"><h1>Админка</h1><%- include('_nav', {active:'home'}) %>
 <div class="adm-stats">
-<div class="card"><small>Оплаченных заказов сегодня</small><b><%= s.orders_today %></b></div>
-<div class="card"><small>Выручка сегодня</small><b><%= formatRubles(s.revenue_today) %></b></div>
-<div class="card"><small>Заказов в работе</small><b><%= s.active %></b></div>
-<div class="card"><small>Выручка за всё время</small><b><%= formatRubles(s.revenue_total) %></b></div>
-<div class="card"><small>Зарегистрировано гостей</small><b><%= users %></b></div></div>
+<div class="card"><small>Оплаченных заказов сегодня: </small><b><%= s.orders_today %></b></div>
+<div class="card"><small>Выручка сегодня: </small><b><%= formatRubles(s.revenue_today) %></b></div>
+<div class="card"><small>Заказов в работе: </small><b><%= s.active %></b></div>
+<div class="card"><small>Выручка за всё время: </small><b><%= formatRubles(s.revenue_total) %></b></div>
+<div class="card"><small>Зарегистрировано гостей: </small><b><%= users %></b></div></div>
 <h2>Самые покупаемые позиции</h2>
 <% if (!popular.length) { %><p>Пока нет оплаченных заказов.</p><% } else { %>
 <div class="adm-scroll"><table class="adm-table"><tr><th>Позиция</th><th>Продано, шт.</th></tr>
