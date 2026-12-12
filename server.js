@@ -403,14 +403,14 @@ const LOGIN_FOOTER = '<p style="text-align:center;margin-bottom:0">Впервы�
 
 app.get('/register', (req, res) => {
   if (req.session.user) return res.redirect('/dashboard');
-  render(req, res, 'Регистрация', authForm(req, '/register', 'Станьте гостем клуба', 'Зарегистрироваться', null, REG_FOOTER));
+  render(req, res, 'Регистрация', authForm(req, '/register', 'Станьте гостем нашего заведения', 'Зарегистрироваться', null, REG_FOOTER));
 });
 
 app.post('/register', authLimiter, verifyCsrf, async (req, res) => {
   const username = String(req.body.username || '').trim();
   const password = String(req.body.password || '');
   const fail = (msg) => render(req, res, 'Регистрация',
-    authForm(req, '/register', 'Станьте гостем клуба', 'Зарегистрироваться', msg, REG_FOOTER), 400);
+    authForm(req, '/register', 'Станьте гостем нашего заведения', 'Зарегистрироваться', msg, REG_FOOTER), 400);
 
   if (!/^[A-Za-z0-9_]{3,32}$/.test(username)) return fail('Логин: 3–32 символа, латиница, цифры, _');
   if (password.length < 8 || password.length > 72) return fail('Пароль: от 8 до 72 символов');

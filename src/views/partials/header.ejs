@@ -9,7 +9,7 @@
 <nav><a href="/">Главная</a><a href="/menu">Меню</a><a href="/about">О нас</a><a href="/contacts">Контакты</a><a href="/cart">Корзина (<%= cartCount %>)</a></nav>
 <span class="spacer"></span>
 <% if (currentUser) { %>
-<span class="user"><%= currentUser.username %></span><a class="linkbtn" href="/dashboard">Кабинет</a>
+<span class="user"><%= currentUser.username %></span><% if (currentUser.role === 'admin') { %><a class="linkbtn" href="/admin">Админка</a><% } %><a class="linkbtn" href="/dashboard">Кабинет</a>
 <form method="post" action="/logout"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="linkbtn">Выйти</button></form>
 <% } else { %><a class="linkbtn" href="/login">Войти</a><a class="linkbtn" href="/register">Регистрация</a><% } %>
 </div></header><main>

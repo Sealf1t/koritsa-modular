@@ -62,6 +62,7 @@ app.use(require('./modules/auth/auth.routes'));
 app.use(require('./modules/cart/cart.routes').router);
 app.use(require('./modules/payments/payments.routes'));
 app.use(require('./modules/dashboard/dashboard.routes'));
+app.use('/admin', require('./modules/admin/admin.routes'));
 
 app.use((req, res) => res.status(404).render('errors/404'));
 app.use((err, req, res, next) => {

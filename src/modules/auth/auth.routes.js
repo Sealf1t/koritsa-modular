@@ -31,13 +31,14 @@ router.post('/login', limiter, verifyCsrf, async (req, res, next) => {
   try {
     const username = String(req.body.username || '').trim().toLowerCase();
     const password = String(req.body.password || '');
-    const result = await pool.query('SELECT id, username, password_hash FROM users WHERE username_key=$1', [username]);
+    const result = await pool.query('SELECT id, username, password_hash, role, is_blocked FROM users WHERE username_key=$1', [username]);
     const user = result.rows[0];
     const valid = await bcrypt.compare(password, user ? user.password_hash : DUMMY_HASH);
     if (!user || !valid) return res.status(401).render('auth/login', { error: 'Неверный логин или пароль.' });
+    if (user.is_blocked) return res.status(403).render('auth/login', { error: 'Аккаунт заблокирован. Свяжитесь с кофейней.' });
     req.session.regenerate((err) => {
       if (err) return next(err);
-      req.session.user = { id: user.id, username: user.username };
+      req.session.user = { id: user.id, username: user.username, role: user.role };
       req.session.csrf = require('crypto').randomBytes(32).toString('hex');
       req.session.save((saveErr) => saveErr ? next(saveErr) : res.redirect('/dashboard'));
     });
