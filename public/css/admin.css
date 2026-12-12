@@ -1,0 +1,48 @@
+/* Админка «Корица». Отдельный файл, подключается только на страницах /admin */
+
+/* Кнопки раздела: коричневые, с читаемым светлым текстом */
+.adm-nav { display: flex; gap: 10px; margin: 16px 0 28px; flex-wrap: wrap; }
+.adm-nav a, .adm-nav a:visited {
+  display: inline-block; padding: 9px 24px; border-radius: 24px;
+  background: #6f4e37; color: #fffaf2; text-decoration: none;
+  font-weight: 600; letter-spacing: .02em; transition: background .15s;
+}
+.adm-nav a:hover { background: #8b5e3c; }
+.adm-nav a.on { background: #3e2415; box-shadow: 0 2px 6px rgba(62, 36, 21, .35); }
+
+/* Фильтр заказов по статусу */
+.adm-filter { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 20px; }
+.adm-filter a, .adm-filter a:visited {
+  padding: 6px 16px; border-radius: 20px; background: #efe2cf; color: #4a2c1d;
+  text-decoration: none; font-size: 14px; border: 1px solid #dcc7a8;
+}
+.adm-filter a:hover { background: #e5d2b6; }
+.adm-filter a.on { background: #6f4e37; border-color: #6f4e37; color: #fffaf2; }
+
+/* Таблицы: просторные ячейки, чтобы слова не слипались */
+.adm-scroll { overflow-x: auto; border: 1px solid #e3d2b8; border-radius: 12px; background: #fffdf9; margin-bottom: 14px; }
+.adm-table { width: 100%; border-collapse: collapse; line-height: 1.55; word-spacing: .08em; }
+.adm-table th, .adm-table td { padding: 13px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid #eee0cb; }
+.adm-table th { background: #f3e7d5; color: #4a2c1d; font-size: 14px; white-space: nowrap; letter-spacing: .03em; }
+.adm-table tr:last-child td { border-bottom: 0; }
+.adm-table tbody tr:nth-child(even) td { background: #fcf6ec; }
+.adm-table td:nth-child(2), .adm-table td:nth-child(4), .adm-table td:nth-child(5), .adm-table td:nth-child(6), .adm-table td:nth-child(7) { white-space: nowrap; }
+
+/* Карточки обзора */
+.adm-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+.adm-stats .card small { display: block; color: #8a7565; margin-bottom: 4px; }
+.adm-stats .card b { font-size: 26px; color: #4a2c1d; }
+.adm-stats + h2 { margin-top: 36px; }
+
+/* Статусы и кнопки действий */
+.badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 13px; background: #e8d5bd; white-space: nowrap; }
+.badge.paid, .badge.completed { background: #e6efdc; color: #3c5a1f; }
+.badge.pending_payment, .badge.preparing, .badge.ready { background: #f6e7c8; color: #7a5410; }
+.badge.payment_failed, .badge.cancelled, .badge.blocked { background: #fbe3df; color: #8a2a1c; }
+.adm-btn { border: 0; border-radius: 20px; padding: 7px 16px; background: #6f4e37; color: #fffaf2; cursor: pointer; font: inherit; font-size: 14px; white-space: nowrap; }
+.adm-btn:hover { background: #8b5e3c; }
+.adm-btn.danger { background: #fbe3df; color: #8a2a1c; }
+.adm-btn.danger:hover { background: #f5cdc7; }
+
+/* Админке нужна более широкая колонка, чем сайту */
+.container.adm-wide { max-width: 1240px; }
