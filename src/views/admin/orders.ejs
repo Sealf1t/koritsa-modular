@@ -1,0 +1,12 @@
+<%- include('../partials/header', {title:'Заказы — админка'}) %><section class="container"><h1>Заказы</h1><%- include('_nav', {active:'orders'}) %>
+<div class="adm-filter"><a href="/admin/orders"><%= filter ? 'Все' : '● Все' %></a>
+<% statuses.forEach(st => { %><a href="/admin/orders?status=<%= st %>"><%= filter === st ? '● ' : '' %><%= statusLabel(st) %></a><% }) %></div>
+<% if (!orders.length) { %><p>Заказов нет.</p><% } else { %>
+<div class="adm-scroll"><table class="adm-table"><tr><th>№</th><th>Дата</th><th>Гость</th><th>Состав</th><th>Сумма</th><th>Статус</th><th>Действие</th></tr>
+<% orders.forEach(o => { %><tr>
+<td><%= o.id.slice(0,8) %></td><td><%= new Date(o.created_at).toLocaleString('ru-RU') %></td><td><%= o.username %></td>
+<td><% o.items.forEach(i => { %><%= i.name %> × <%= i.quantity %><br><% }) %></td>
+<td><%= formatRubles(o.total_kopecks) %></td><td><span class="badge <%= o.status %>"><%= statusLabel(o.status) %></span></td>
+<td><% if (NEXT[o.status]) { %><form method="post" action="/admin/orders/<%= o.id %>/status"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="to" value="<%= NEXT[o.status].to %>"><input type="hidden" name="filter" value="<%= filter || '' %>"><button class="adm-btn<%= o.status === 'pending_payment' ? ' danger' : '' %>"><%= NEXT[o.status].label %></button></form><% } else { %>—<% } %></td>
+</tr><% }) %></table></div><% } %>
+<small>Показаны последние 100 заказов.</small></section><%- include('../partials/footer') %>

@@ -1,0 +1,7 @@
+<%- include('../partials/header', {title:'Гости — админка'}) %><section class="container"><h1>Гости</h1><%- include('_nav', {active:'users'}) %>
+<div class="adm-scroll"><table class="adm-table"><tr><th>Логин</th><th>Регистрация</th><th>Оплаченных заказов</th><th>Потрачено</th><th>Статус</th><th>Действие</th></tr>
+<% users.forEach(u => { %><tr><td><%= u.username %><%= u.role === 'admin' ? ' 👑' : '' %></td><td><%= new Date(u.created_at).toLocaleDateString('ru-RU') %></td>
+<td><%= u.paid_orders %></td><td><%= formatRubles(Number(u.spent)) %></td>
+<td><% if (u.is_blocked) { %><span class="badge blocked">Заблокирован</span><% } else { %><span class="badge paid">Активен</span><% } %></td>
+<td><% if (u.role === 'user' && String(u.id) !== String(me)) { %><form method="post" action="/admin/users/<%= u.id %>/<%= u.is_blocked ? 'unblock' : 'block' %>"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="adm-btn<%= u.is_blocked ? '' : ' danger' %>"><%= u.is_blocked ? 'Разблокировать' : 'Заблокировать' %></button></form><% } else { %>—<% } %></td></tr><% }) %></table></div>
+</section><%- include('../partials/footer') %>
